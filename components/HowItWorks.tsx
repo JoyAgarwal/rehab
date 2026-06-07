@@ -25,7 +25,7 @@ const steps = [
   {
     num: '3',
     title: 'Discuss & Decide',
-    desc: 'Connect directly with hospital teams to review treatment plans, timelines, and cost estimates before committing.',
+    desc: 'Connect directly with hospital teams to review treatment plans, technology, and cost estimates before committing.',
     icon: (
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />

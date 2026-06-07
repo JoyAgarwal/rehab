@@ -1,41 +1,30 @@
-import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import StatsBand from '@/components/StatsBand'
-import About from '@/components/About'
-import Conditions from '@/components/Conditions'
-import Technologies from '@/components/Technologies'
-import WhyIndia from '@/components/WhyIndia'
-import Hospitals from '@/components/Hospitals'
 import HowItWorks from '@/components/HowItWorks'
-import Cost from '@/components/Cost'
-import Testimonials from '@/components/Testimonials'
+import WhyIndia from '@/components/WhyIndia'
 import FAQ from '@/components/FAQ'
-import ContactForm from '@/components/ContactForm'
-import Footer from '@/components/Footer'
-import WhatsAppFloat from '@/components/WhatsAppFloat'
+import Link from 'next/link'
 
 export default function HomePage() {
   return (
     <>
-      <Navbar />
+      <Hero />
+      <StatsBand />
+      <HowItWorks />
+      <WhyIndia />
 
-      <main>
-        <Hero />
-        <StatsBand />
-        <About />
-        <Conditions />
-        <Technologies />
-        <WhyIndia />
-        <Hospitals />
-        <HowItWorks />
-        <Cost />
-        <Testimonials />
-        <FAQ />
-        <ContactForm />
-      </main>
+      <section className="nav-buttons-section">
+        <div className="container text-center">
+          <Link href="/conditions" className="btn-outline-teal" style={{ width: '220px', marginRight: '16px', marginBottom: '16px', display: 'inline-block' }}>
+            Explore Conditions
+          </Link>
+          <Link href="/hospitals" className="btn-primary" style={{ width: '220px', marginBottom: '16px', display: 'inline-block' }}>
+            Explore Hospitals →
+          </Link>
+        </div>
+      </section>
 
-      <Footer />
-      <WhatsAppFloat />
+      <FAQ />
     </>
   )
 }

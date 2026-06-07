@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from 'react'
 import { hospitals, type Hospital } from '@/lib/data'
+import Link from 'next/link'
 
 const PinIcon = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -10,7 +11,7 @@ const PinIcon = () => (
   </svg>
 )
 
-function HospitalCard({ hospital }: { hospital: Hospital }) {
+export function HospitalCard({ hospital }: { hospital: Hospital }) {
   return (
     <div className="hospital-card reveal">
       <div className="hospital-card-header">
@@ -27,6 +28,9 @@ function HospitalCard({ hospital }: { hospital: Hospital }) {
           <PinIcon />
           {hospital.city}, {hospital.state}
         </div>
+        <span className={`accreditation-badge accreditation-${hospital.accreditation.toLowerCase()}`}>
+          {hospital.accreditation} Accredited
+        </span>
       </div>
 
       <div className="hospital-card-body">
@@ -61,20 +65,20 @@ function HospitalCard({ hospital }: { hospital: Hospital }) {
       </div>
 
       <div className="hospital-card-footer">
-        <a
-          href="#contact"
+        <Link
+          href="/contact"
           className="btn-outline-teal"
           style={{ flex: 1, justifyContent: 'center' }}
         >
           Request Details
-        </a>
-        <a
-          href="#contact"
+        </Link>
+        <Link
+          href="/contact"
           className="btn-primary"
           style={{ flex: 1, justifyContent: 'center', padding: '9px 16px', fontSize: '0.8rem' }}
         >
           Get Guidance
-        </a>
+        </Link>
       </div>
     </div>
   )
@@ -165,14 +169,14 @@ export default function Hospitals() {
         ) : (
           <div className="no-results">
             No hospitals match your current filters.{' '}
-            <a href="#contact">Contact us</a> for personalized recommendations.
+            <Link href="/contact">Contact us</Link> for personalized recommendations.
           </div>
         )}
 
         <div style={{ textAlign: 'center', marginTop: '40px' }} className="reveal">
-          <a href="#contact" className="btn-primary">
+          <Link href="/contact" className="btn-primary">
             Get Personalized Hospital Recommendations →
-          </a>
+          </Link>
         </div>
       </div>
     </section>

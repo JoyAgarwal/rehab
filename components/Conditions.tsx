@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { conditions } from '@/lib/data'
 
 const iconMap: Record<string, React.ReactNode> = {
@@ -36,6 +37,18 @@ const iconMap: Record<string, React.ReactNode> = {
       <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
     </svg>
   ),
+  ms: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <path d="M12 6v6l4 2" />
+    </svg>
+  ),
+  cerebralpalsy: (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="5" r="3" />
+      <path d="M12 8v4m-4 4l4-4 4 4M8 20l1-4M16 20l-1-4" />
+    </svg>
+  ),
 }
 
 export default function Conditions() {
@@ -70,9 +83,14 @@ export default function Conditions() {
                   </span>
                 ))}
               </div>
-              <a href="#contact" className="btn-outline-teal">
-                Explore Options →
-              </a>
+              <div className="cond-actions">
+                <Link href="/technologies" className="btn-outline-teal">
+                  Technologies →
+                </Link>
+                <Link href="/hospitals" className="btn-outline-teal">
+                  Hospitals →
+                </Link>
+              </div>
             </div>
           ))}
         </div>

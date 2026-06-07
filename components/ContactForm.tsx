@@ -41,7 +41,12 @@ function validate(data: FormState): FormErrors {
   return errors
 }
 
-export default function ContactForm() {
+interface ContactFormProps {
+  headline?: string
+  subheadline?: string
+}
+
+export default function ContactForm({ headline, subheadline }: ContactFormProps) {
   const [form, setForm] = useState<FormState>(INITIAL)
   const [errors, setErrors] = useState<FormErrors>({})
   const [files, setFiles] = useState<FileList | null>(null)
@@ -149,11 +154,12 @@ export default function ContactForm() {
             >
               Get Free Guidance
             </span>
-            <h2 className="contact-info-title">Start Your Recovery Journey Today</h2>
+            <h2 className="contact-info-title">
+              {headline || 'Receive Personalized Hospital Recommendations'}
+            </h2>
             <p className="contact-info-sub">
-              Submit your inquiry and our patient coordinators will review your case within 24 hours
-              and provide personalized hospital recommendations tailored to your diagnosis, goals,
-              and budget.
+              {subheadline ||
+                'Share your condition, goals, budget, and medical reports to receive guidance on suitable rehabilitation centers.'}
             </p>
             <div className="contact-info-items">
               {contactItems.map((item) => (

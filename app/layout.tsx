@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import RevealObserver from '@/components/RevealObserver'
+import Navbar from '@/components/Navbar'
+import Footer from '@/components/Footer'
+import WhatsAppFloat from '@/components/WhatsAppFloat'
 
 export const metadata: Metadata = {
   title: 'NeuroRehab India | Advanced Robotic Neuro Rehabilitation for International Patients',
@@ -42,7 +45,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </span>
         </div>
 
-        {children}
+        <Navbar />
+
+        <main>
+          {children}
+        </main>
+
+        <Footer />
+        <WhatsAppFloat />
 
         {/* Global scroll-reveal observer */}
         <RevealObserver />

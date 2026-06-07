@@ -1,4 +1,5 @@
 import { whyItems } from '@/lib/data'
+import Link from 'next/link'
 
 const iconMap: Record<string, React.ReactNode> = {
   shield: (
@@ -47,7 +48,7 @@ export default function WhyIndia() {
           <div className="reveal">
             <span
               className="section-label"
-              style={{ background: 'rgba(13,148,136,0.2)', color: 'var(--teal-light)' }}
+              style={{ background: 'rgba(13,148,136,0.2)', color: 'var(--teal-light)', fontSize: '0.9rem', padding: '6px 18px' }}
             >
               Why Choose India
             </span>
@@ -62,9 +63,9 @@ export default function WhyIndia() {
               accessible.
             </p>
             <div style={{ marginTop: '36px' }}>
-              <a href="#hospitals" className="btn-primary">
-                Compare Hospitals
-              </a>
+              <Link href="/hospitals" className="btn-primary">
+                Explore Hospitals →
+              </Link>
             </div>
           </div>
 

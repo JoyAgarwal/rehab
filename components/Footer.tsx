@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function Footer() {
   const currentYear = new Date().getFullYear()
 
@@ -40,11 +42,10 @@ export default function Footer() {
           <div>
             <div className="footer-col-title">Platform</div>
             <div className="footer-links">
-              <a href="#about">About the Platform</a>
-              <a href="#hospitals">Compare Hospitals</a>
-              <a href="#conditions">Conditions</a>
-              <a href="#technologies">Technologies</a>
-              <a href="#how-it-works">How It Works</a>
+              <Link href="/">Home</Link>
+              <Link href="/our-role">Our Role</Link>
+              <Link href="/conditions">Conditions</Link>
+              <Link href="/technologies">Technologies</Link>
             </div>
           </div>
 
@@ -52,11 +53,10 @@ export default function Footer() {
           <div>
             <div className="footer-col-title">Information</div>
             <div className="footer-links">
-              <a href="#why-india">Why India</a>
-              <a href="#cost">Cost &amp; Affordability</a>
-              <a href="#testimonials">Patient Stories</a>
-              <a href="#faq">FAQ</a>
+              <Link href="/hospitals">Hospitals</Link>
+              <Link href="/contact">Get Free Guidance</Link>
               <a href="#">Blog &amp; Resources</a>
+              <a href="#">Privacy Policy</a>
             </div>
           </div>
 
@@ -64,11 +64,10 @@ export default function Footer() {
           <div>
             <div className="footer-col-title">Contact</div>
             <div className="footer-links">
-              <a href="#contact">Get Free Guidance</a>
+              <Link href="/contact">Get Free Guidance</Link>
               <a href="#">WhatsApp Consultation</a>
               <a href="#">International Patients</a>
               <a href="#">Submit Medical Reports</a>
-              <a href="#">Privacy Policy</a>
             </div>
           </div>
         </div>
@@ -78,10 +77,9 @@ export default function Footer() {
             &copy; {currentYear} NeuroRehab India. All rights reserved.
           </div>
           <div className="footer-disclaimer">
-            Medical Disclaimer: This platform does not provide medical diagnosis, treatment, or
-            clinical advice. All treatment decisions are made exclusively by licensed hospitals and
-            qualified medical professionals. Information on this site is for educational purposes
-            only.
+            NeuroRehab India is an independent patient facilitation platform and does not provide
+            medical diagnosis, treatment, or clinical advice. All medical decisions remain the
+            responsibility of licensed healthcare professionals.
           </div>
         </div>
       </div>

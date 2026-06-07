@@ -1,10 +1,10 @@
 // StatsBand.tsx
 export default function StatsBand() {
   const stats = [
-    { num: '50', suffix: '+', label: 'Verified Rehab Centers Across India' },
-    { num: '30', suffix: '+', label: 'Countries Assisted Worldwide' },
-    { num: '15', suffix: '+', label: 'Robotic Technologies Available' },
-    { num: '24', suffix: 'h', label: 'Average Initial Response Time' },
+    { num: '30', suffix: '+', label: 'Verified Advanced Rehab Centers Across India' },
+    { num: '10', suffix: '+', label: 'Countries Assisted Worldwide' },
+    { num: '15', suffix: '+', label: 'Robotic Rehabilitation Technologies' },
+    { num: '1', suffix: 'hr', label: 'Response Time' },
   ]
 
   return (
@@ -12,7 +12,7 @@ export default function StatsBand() {
       <div className="stats-grid">
         {stats.map((s, i) => (
           <div className={`stat-item reveal${i > 0 ? ` reveal-delay-${i}` : ''}`} key={s.label}>
-            <div className="stat-num">
+            <div className="stat-num" style={s.num === '1' ? { fontFamily: 'var(--font-body)' } : undefined}>
               {s.num}
               <span>{s.suffix}</span>
             </div>

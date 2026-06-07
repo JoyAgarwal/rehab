@@ -9,6 +9,7 @@ export interface Hospital {
   state: string
   affordability: 'excellent' | 'good'
   affordabilityLabel: string
+  accreditation: 'JCI' | 'NABH'
   technologies: string[]
   conditions: string[]
   conditionKeys: string[]
@@ -23,7 +24,7 @@ export interface Condition {
   title: string
   description: string
   technologies: string[]
-  icon: 'stroke' | 'spinal' | 'tbi' | 'parkinsons' | 'mobility' | 'surgical'
+  icon: 'stroke' | 'spinal' | 'tbi' | 'parkinsons' | 'mobility' | 'surgical' | 'ms' | 'cerebralpalsy'
 }
 
 export interface Technology {
@@ -63,6 +64,7 @@ export const hospitals: Hospital[] = [
     state: 'Maharashtra',
     affordability: 'excellent',
     affordabilityLabel: 'Excellent Value',
+    accreditation: 'JCI',
     technologies: ['Lokomat Pro', 'Ekso GT', 'Armeo Power', 'FES System', 'VR Therapy'],
     conditions: ['Stroke', 'SCI', 'TBI', "Parkinson's"],
     conditionKeys: ['stroke', 'sci', 'tbi', 'parkinsons'],
@@ -78,6 +80,7 @@ export const hospitals: Hospital[] = [
     state: 'Haryana',
     affordability: 'good',
     affordabilityLabel: 'Good Value',
+    accreditation: 'JCI',
     technologies: ['Lokomat Nanos', 'ReWalk', 'FES Bikes', 'VR Rehab'],
     conditions: ['Stroke', 'TBI', "Parkinson's"],
     conditionKeys: ['stroke', 'tbi', 'parkinsons'],
@@ -93,6 +96,7 @@ export const hospitals: Hospital[] = [
     state: 'Karnataka',
     affordability: 'excellent',
     affordabilityLabel: 'Excellent Value',
+    accreditation: 'NABH',
     technologies: ['Lokomat Pro F', 'Armeo Spring', 'Indego Exo', 'FES Therapy'],
     conditions: ['Stroke', 'SCI', 'TBI'],
     conditionKeys: ['stroke', 'sci', 'tbi'],
@@ -108,6 +112,7 @@ export const hospitals: Hospital[] = [
     state: 'Telangana',
     affordability: 'excellent',
     affordabilityLabel: 'Excellent Value',
+    accreditation: 'JCI',
     technologies: ['Lokomat', 'Armeo', 'FES Cycling', 'VR Games'],
     conditions: ['Stroke', 'TBI', "Parkinson's", 'SCI'],
     conditionKeys: ['stroke', 'tbi', 'parkinsons', 'sci'],
@@ -123,6 +128,7 @@ export const hospitals: Hospital[] = [
     state: 'Tamil Nadu',
     affordability: 'good',
     affordabilityLabel: 'Good Value',
+    accreditation: 'NABH',
     technologies: ['EksoGT', 'Lokomat', 'Armeo'],
     conditions: ['Stroke', 'SCI', "Parkinson's"],
     conditionKeys: ['stroke', 'sci', 'parkinsons'],
@@ -138,6 +144,7 @@ export const hospitals: Hospital[] = [
     state: 'Maharashtra',
     affordability: 'excellent',
     affordabilityLabel: 'Excellent Value',
+    accreditation: 'NABH',
     technologies: ['ReWalk', 'Lokomat', 'FES', 'VR Integration'],
     conditions: ['SCI', 'TBI', 'Stroke'],
     conditionKeys: ['sci', 'tbi', 'stroke'],
@@ -176,26 +183,34 @@ export const conditions: Condition[] = [
   },
   {
     id: 'parkinsons',
-    title: "Parkinson's Rehabilitation",
+    title: "Parkinson's Disease",
     description:
       "Robotic-assisted gait training and neuromodulation therapies to address tremors, rigidity, and gait freezing, improving mobility and daily function for Parkinson's patients.",
     technologies: ['Gait Robotics', 'Neuromodulation', 'Balance Systems'],
     icon: 'parkinsons',
   },
   {
-    id: 'mobility',
-    title: 'Neurological Mobility Disorders',
+    id: 'ms',
+    title: 'Multiple Sclerosis',
     description:
-      'Specialized programs for cerebral palsy, multiple sclerosis, peripheral neuropathy, and other neurological conditions affecting movement and daily function.',
-    technologies: ['Upper Limb Robotics', 'Lokomat', 'FES'],
-    icon: 'mobility',
+      'Specialized robotic rehabilitation programs to manage MS symptoms, improve balance, maintain mobility, and enhance quality of life through targeted therapeutic interventions.',
+    technologies: ['Balance Systems', 'FES Therapy', 'Robotic Gait'],
+    icon: 'ms',
   },
   {
-    id: 'surgical',
-    title: 'Post-Surgical Neuro Recovery',
+    id: 'cerebralpalsy',
+    title: 'Cerebral Palsy',
     description:
-      'Accelerated recovery programs following brain or spinal surgeries, using robotic therapies to rebuild strength, coordination, and functional independence.',
-    technologies: ['Robotic Gait', 'Upper Limb', 'Balance Training'],
+      'Robotic-assisted therapy programs designed for children and adults with cerebral palsy, focusing on improving motor control, gait patterns, and functional independence.',
+    technologies: ['Lokomat', 'Upper Limb Robotics', 'FES'],
+    icon: 'cerebralpalsy',
+  },
+  {
+    id: 'other',
+    title: 'Other Neurological Conditions',
+    description:
+      'Specialized programs for peripheral neuropathy, post-surgical neurological recovery, and other conditions affecting movement and daily function.',
+    technologies: ['Upper Limb Robotics', 'Robotic Gait', 'Balance Training'],
     icon: 'surgical',
   },
 ]
@@ -205,7 +220,7 @@ export const technologies: Technology[] = [
   {
     id: 'gait',
     num: '01',
-    name: 'Robotic Gait Training',
+    name: 'Robotic Gait Training (Lokomat)',
     description:
       'Lokomat and similar systems provide precise, repetitive gait cycle training with real-time biofeedback — accelerating neuroplasticity-based recovery for walking ability.',
     tags: 'Stroke · SCI · TBI',
@@ -245,25 +260,25 @@ export const technologies: Technology[] = [
   {
     id: 'neuromod',
     num: '06',
-    name: 'Neuromodulation Support',
+    name: 'Neuromodulation',
     description:
       'Transcranial magnetic stimulation (TMS), transcranial direct current stimulation (tDCS), and deep brain stimulation to enhance neurological recovery and reduce symptoms.',
     tags: "Parkinson's · TBI · Stroke",
   },
   {
-    id: 'ai',
+    id: 'vr',
     num: '07',
-    name: 'AI-Assisted Rehabilitation',
+    name: 'VR Rehabilitation',
     description:
-      'Adaptive AI systems that personalize therapy protocols in real-time based on patient performance data — maximizing session efficiency and accelerating measurable recovery outcomes.',
+      'Immersive VR environments combined with robotic systems to enhance motivation, engagement, and cognitive rehabilitation outcomes across neurological conditions.',
     tags: 'All Conditions',
   },
   {
-    id: 'vr',
+    id: 'ai',
     num: '08',
-    name: 'Virtual Reality Therapy',
+    name: 'AI-Assisted Rehabilitation',
     description:
-      'Immersive VR environments combined with robotic systems to enhance motivation, engagement, and cognitive rehabilitation outcomes across neurological conditions.',
+      'Adaptive AI systems that personalize therapy protocols in real-time based on patient performance data — maximizing session efficiency and accelerating measurable recovery outcomes.',
     tags: 'Emerging Technology',
     dark: true,
   },
@@ -272,39 +287,27 @@ export const technologies: Technology[] = [
 // ---- WHY INDIA ----
 export const whyItems: WhyItem[] = [
   {
-    title: 'Advanced Robotic Technology Infrastructure',
+    title: 'Advanced Rehabilitation Technology',
     description:
-      'Top Indian centers operate the same Lokomat, Ekso, ReWalk, and Armeo systems used in leading international rehabilitation hospitals.',
+      'Top Indian centers operate the exact same robotic systems — such as Lokomat, Ekso, and Armeo — used in leading international rehabilitation hospitals.',
     icon: 'shield',
   },
   {
-    title: 'Internationally Trained Specialists',
+    title: 'Internationally Recognized Specialists',
     description:
-      'Many neuro-rehabilitation specialists in India hold credentials from the US, UK, and Europe, bringing global clinical expertise to patient care.',
+      'Patients receive care from global neuro-rehabilitation specialists, many of whom bring clinical expertise and credentials from the US, UK, and Europe.',
     icon: 'user',
   },
   {
-    title: 'Significantly More Affordable Costs',
+    title: 'Significant Cost Efficiency',
     description:
-      'Advanced robotic rehabilitation in India can cost 60–80% less than equivalent programs in the USA, UK, or Germany without compromising quality.',
+      'Advanced robotic rehabilitation in India costs 60–80% less than equivalent programs in Western countries, allowing for longer and more intensive recovery periods.',
     icon: 'dollar',
   },
   {
-    title: 'No Long Waiting Periods',
+    title: 'Comprehensive Ecosystem',
     description:
-      'Unlike many Western countries, Indian rehab centers offer fast admission timelines — often within days of inquiry for international patients.',
-    icon: 'clock',
-  },
-  {
-    title: 'English-Speaking Care Teams',
-    description:
-      'International patients receive care and communication entirely in English, eliminating language barriers throughout the rehabilitation journey.',
-    icon: 'chat',
-  },
-  {
-    title: 'Comprehensive Care Ecosystem',
-    description:
-      'India offers an integrated ecosystem — robotic rehab, neurology specialists, accommodation, caregiver support, and international patient services under one roof.',
+      'India offers an integrated care experience featuring fast admissions, English-speaking medical teams, and dedicated support services for international patients.',
     icon: 'home',
   },
 ]
